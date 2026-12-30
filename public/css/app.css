@@ -22,4 +22,4 @@ footer { margin-top: 2rem; font-size: 0.875rem; color: #4b5563; }
 a { color: #1d5fa7; }
 .daftar-jadwal { list-style: none; padding: 0; }
 .daftar-jadwal li { padding: 0.75rem 0; border-bottom: 1px solid #c9ced6; overflow-wrap: anywhere; }
-.daftar-jadwal button { width: auto; margin-top: 0.5rem; padding-inline: 1.25rem; }
+.daftar-jadwal button { justify-self: start; width: auto; margin-top: 0.5rem; padding-inline: 1.25rem; }
