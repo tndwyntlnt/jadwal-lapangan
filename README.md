@@ -32,6 +32,9 @@ php artisan test
 - Slot mengikuti data BMKG, yaitu per 3 jam.
 - Slot yang dipilih diperiksa ulang di server sebelum disimpan.
 - Tidak ada login karena tidak diminta.
+- Slot yang dipilih tersimpan sebagai jadwal belum dikonfirmasi. Konfirmasi dilakukan di halaman `/jadwal`.
+- Prakiraan BMKG disimpan di cache selama 30 menit.
+- Dashboard hanya menampilkan jadwal yang waktunya belum lewat.
 
 ## Catatan desain
 
@@ -51,9 +54,8 @@ Prakiraan BMKG untuk hari ini masih memuat jam yang sudah lewat, sehingga filter
 
 ### Perbaikan jika ada waktu lebih
 
-- Cache respons BMKG agar tidak memanggil API berulang (batasnya 60 permintaan per menit).
 - Pencarian seluruh kelurahan di Indonesia, termasuk zona WITA dan WIT.
-- Daftar jadwal tersimpan dan pencegahan jadwal ganda.
+- Ubah dan batalkan jadwal, serta pencegahan jadwal ganda.
 - Mempertimbangkan kecepatan angin dan suhu dalam definisi cuaca baik.
 
 ### Penggunaan AI
