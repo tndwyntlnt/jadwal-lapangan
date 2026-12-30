@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Cache;
 
 class PrakiraanBmkg
 {
@@ -10,12 +11,15 @@ class PrakiraanBmkg
 
     public function ambil(string $kodeWilayah): array
     {
-        $harian = Http::timeout(10)
-            ->get(self::URL.$kodeWilayah)
-            ->throw()
-            ->json('data.0.cuaca', []);
+        // BMKG memperbarui data 2 kali sehari, jadi cache 30 menit masih cukup segar.
+        return Cache::remember("bmkg.$kodeWilayah", now()->addMinutes(30), function () use ($kodeWilayah) {
+            $harian = Http::timeout(10)
+                ->get(self::URL.$kodeWilayah)
+                ->throw()
+                ->json('data.0.cuaca', []);
 
-        // BMKG mengelompokkan prakiraan per hari, digabung jadi satu daftar.
-        return collect($harian)->collapse()->all();
+            // BMKG mengelompokkan prakiraan per hari, digabung jadi satu daftar.
+            return collect($harian)->collapse()->all();
+        });
     }
 }
