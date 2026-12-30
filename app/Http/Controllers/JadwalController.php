@@ -30,6 +30,14 @@ class JadwalController extends Controller
         ]);
     }
 
+    public function konfirmasi(Kegiatan $kegiatan)
+    {
+        $kegiatan->dikonfirmasi_pada ??= now();
+        $kegiatan->save();
+
+        return redirect()->route('jadwal.daftar')->with('sukses', 'Jadwal dikonfirmasi.');
+    }
+
     public function cari(Request $request)
     {
         $validator = $this->validasi($request->query());
