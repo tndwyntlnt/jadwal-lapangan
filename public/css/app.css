@@ -18,3 +18,4 @@ button:active { background: #133f70; }
 .daftar-slot li { display: grid; grid-template-columns: 6rem 1fr auto; align-items: center; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid #c9ced6; }
 .daftar-slot button { width: auto; margin: 0; padding-inline: 1.25rem; }
 footer { margin-top: 2rem; font-size: 0.875rem; color: #4b5563; }
+.cuaca { display: flex; align-items: center; gap: 0.5rem; }

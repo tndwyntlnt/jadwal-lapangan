@@ -57,7 +57,10 @@
                 @foreach ($slot as $item)
                     <li>
                         <strong>{{ substr($item['local_datetime'], 11, 5) }} WIB</strong>
-                        <span>{{ $item['weather_desc'] }}</span>
+                        <span class="cuaca">
+                            <img src="{{ str_replace(' ', '%20', $item['image']) }}" alt="" width="32" height="32">
+                            {{ $item['weather_desc'] }}
+                        </span>
                         <form action="{{ route('jadwal.simpan') }}" method="post">
                             @csrf
                             <input type="hidden" name="nama" value="{{ request('nama') }}">
