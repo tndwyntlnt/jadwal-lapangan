@@ -9,4 +9,5 @@ class Kegiatan extends Model
     protected $table = 'kegiatan';
 
     protected $fillable = ['nama', 'kode_lokasi', 'waktu', 'cuaca'];
+    protected $casts = ['waktu' => 'datetime'];
 }

@@ -23,6 +23,13 @@ class JadwalController extends Controller
         return view('jadwal');
     }
 
+    public function daftar()
+    {
+        return view('daftar', [
+            'kegiatan' => Kegiatan::where('waktu', '>=', now())->orderBy('waktu')->get(),
+        ]);
+    }
+
     public function cari(Request $request)
     {
         $validator = $this->validasi($request->query());

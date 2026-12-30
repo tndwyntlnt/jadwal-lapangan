@@ -10,6 +10,8 @@
 <main>
     <h1>Jadwal Kegiatan Lapangan</h1>
 
+    <p><a href="{{ route('jadwal.daftar') }}">Lihat jadwal mendatang</a></p>
+
     @if (session('sukses'))
         <p class="pesan" role="status">{{ session('sukses') }}</p>
     @endif
