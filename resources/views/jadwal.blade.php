@@ -10,6 +10,10 @@
 <main>
     <h1>Jadwal Kegiatan Lapangan</h1>
 
+    @if (session('sukses'))
+        <p class="pesan" role="status">{{ session('sukses') }}</p>
+    @endif
+
     @if ($errors->any())
         <ul class="pesan pesan-galat" role="alert">
             @foreach ($errors->all() as $error)
@@ -54,6 +58,14 @@
                     <li>
                         <strong>{{ substr($item['local_datetime'], 11, 5) }} WIB</strong>
                         <span>{{ $item['weather_desc'] }}</span>
+                        <form action="{{ route('jadwal.simpan') }}" method="post">
+                            @csrf
+                            <input type="hidden" name="nama" value="{{ request('nama') }}">
+                            <input type="hidden" name="lokasi" value="{{ request('lokasi') }}">
+                            <input type="hidden" name="tanggal" value="{{ $tanggal }}">
+                            <input type="hidden" name="waktu" value="{{ $item['local_datetime'] }}">
+                            <button type="submit" aria-label="Pilih jam {{ substr($item['local_datetime'], 11, 5) }}">Pilih</button>
+                        </form>
                     </li>
                 @endforeach
             </ul>
